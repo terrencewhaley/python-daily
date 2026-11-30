@@ -36,3 +36,20 @@ Running list of the Python pieces from each day's problem. Newest day at the bot
 | `lambda r: r[metric]` | A small anonymous function | `r => r[metric]` |
 | `min(xs, key=fn)` / `max(xs, key=fn)` | Item with the smallest/largest `fn(item)`. Ties return the first one | `reduce` that keeps the winner |
 | `pick = max if flag else min` | Functions are values: store one and call it later | `const pick = flag ? maxBy : minBy` |
+
+## Day 03 — Env config diff
+
+| Python | What it does | JS equivalent |
+|---|---|---|
+| `a.keys() - b.keys()` | Keys in `a` but not in `b` (set difference) | `Object.keys(a).filter(k => !(k in b))` |
+| `a.keys() & b.keys()` | Keys in both (intersection) | `Object.keys(a).filter(k => k in b)` |
+| `a.keys() \| b.keys()` | Keys in either (union) | `new Set([...Object.keys(a), ...Object.keys(b)])` |
+| `set(xs)` | Builds a set from any iterable | `new Set(xs)` |
+| `sorted(iterable)` | Returns a **new** sorted list. Works on sets, generators, and dict items | `[...xs].sort()` |
+| `sorted(d.items())` | Sorts `(key, value)` pairs by key (tuples compare by first element first) | `Object.entries(d).sort(([a], [b]) => a.localeCompare(b))` |
+| `{k: v for k in xs if cond}` | Dict comprehension | `Object.fromEntries(xs.filter(...).map(k => [k, v]))` |
+| `for k, (a, b) in d.items():` | Unpacks nested tuples right in the loop header | `for (const [k, [a, b]] of Object.entries(d))` |
+| `s.endswith(("_A", "_B"))` | True if the string ends with **any** of the suffixes in the tuple | `["_A", "_B"].some(x => s.endsWith(x))` |
+| `def outer(): def inner(): ...` | A function defined inside a function, which can see the outer function's variables | nested function / arrow inside a function |
+| `d.pop(k, None)` | Removes a key **from the caller's dict too** (dicts are passed by reference) | `delete obj[k]` |
+| `result or ["no changes"]` | Returns the fallback if `result` is empty (falsy) | `result.length ? result : ["no changes"]` |
