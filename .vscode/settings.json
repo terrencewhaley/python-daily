@@ -1,0 +1,9 @@
+{
+  // Turn off AI ghost-text suggestions
+  "github.copilot.enable": { "*": false },
+  "editor.inlineSuggest.enabled": false,
+
+  // Optional: also turn off the autocomplete dropdown while you type
+  "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
+  "editor.suggestOnTriggerCharacters": false
+}
