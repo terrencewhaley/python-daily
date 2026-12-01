@@ -23,11 +23,11 @@ def batch_labels(items: list[str], batch_size: int) -> list[str]:
     total = len(items);
     batches = []
 
-    if not total:
-        return []
-
     if batch_size < 1:
         raise ValueError("batch size cannot be less than 1.")
+
+    if not total:
+        return []
 
     for start in range(0, total, batch_size):
         batches.append(items[start: start + batch_size])

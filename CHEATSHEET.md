@@ -53,3 +53,18 @@ Running list of the Python pieces from each day's problem. Newest day at the bot
 | `def outer(): def inner(): ...` | A function defined inside a function, which can see the outer function's variables | nested function / arrow inside a function |
 | `d.pop(k, None)` | Removes a key **from the caller's dict too** (dicts are passed by reference) | `delete obj[k]` |
 | `result or ["no changes"]` | Returns the fallback if `result` is empty (falsy) | `result.length ? result : ["no changes"]` |
+
+## Day 04 — Dataset split & batches
+
+| Python | What it does | JS equivalent |
+|---|---|---|
+| `items[a:b]` | Slice from index `a` up to (not including) `b`. `b` is an **end position**, not a count. Never throws past the end | `items.slice(a, b)` |
+| `items[start:start + count]` | The "start plus count" pattern: `count` items beginning at `start` (val split, batches, pagination) | `items.slice(start, start + count)` |
+| `items[n:]` / `items[:n]` | Omit an end to go to the end; omit the start to begin at 0 | `items.slice(n)` / `items.slice(0, n)` |
+| `chunk[0]` / `chunk[-1]` | First item / last item. Negative indexes count from the end | `chunk[0]` / `chunk.at(-1)` |
+| `range(0, len(xs), step)` | Counts `0, step, 2*step, ...` while below `len(xs)`. Gives each batch's start index | `for (let i = 0; i < xs.length; i += step)` |
+| `for n, x in enumerate(xs, start=1):` | Index and item together, with the counter starting at 1 | `xs.forEach((x, i) => { const n = i + 1 })` |
+| `f"batch {n}/{total}: {first}"` | f-string: any expression goes inside `{}` | `` `batch ${n}/${total}: ${first}` `` |
+| `if ...: ... else: ...` | `else` runs only when the `if` didn't. Without it, code after the `if` runs either way | `if (...) {...} else {...}` |
+| `a, b, c = some_tuple` / `return x, y, z` | Unpack a tuple; return several values as a tuple | `const [a, b, c] = arr` / `return [x, y, z]` |
+| `if train < 0 or val < 0:` | `or` / `and` / `not` instead of `\|\|` / `&&` / `!`. Write the *bad* cases directly rather than negating a big "good" condition | `if (train < 0 \|\| val < 0)` |
