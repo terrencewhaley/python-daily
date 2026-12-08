@@ -1,0 +1,7 @@
+image_id,label,confidence,notes
+img_0001,Cat,0.92,clear shot
+img_0002, dog ,0.81,"two dogs, one partially hidden"
+img_0003,,0.99,missing label
+img_0004,cat,0.31,blurry
+img_0005,bird,n/a,annotator unsure
+img_0006,Bird,0.5,"says ""maybe hawk"", backlit"
