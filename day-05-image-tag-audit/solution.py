@@ -9,7 +9,8 @@ def parse_image(ref: str) -> tuple[str, str, str]:
 
     parts = stripped_ref.split("/")
     first_seg = parts[0]
-    has_registry = len(parts) > 1 and ('.' in first_seg or ':' in first_seg or first_seg == 'localhost')
+    has_registry = len(parts) > 1 and (
+        '.' in first_seg or ':' in first_seg or first_seg == 'localhost')
 
     if has_registry:
         registry = first_seg
@@ -62,6 +63,6 @@ def audit_images(
         if tag == "latest":
             results.append(f"#{n} {ref}: unpinned tag 'latest'")
 
-    else:
-        return results
+    
+    return results
 

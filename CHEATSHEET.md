@@ -68,3 +68,20 @@ Running list of the Python pieces from each day's problem. Newest day at the bot
 | `if ...: ... else: ...` | `else` runs only when the `if` didn't. Without it, code after the `if` runs either way | `if (...) {...} else {...}` |
 | `a, b, c = some_tuple` / `return x, y, z` | Unpack a tuple; return several values as a tuple | `const [a, b, c] = arr` / `return [x, y, z]` |
 | `if train < 0 or val < 0:` | `or` / `and` / `not` instead of `\|\|` / `&&` / `!`. Write the *bad* cases directly rather than negating a big "good" condition | `if (train < 0 \|\| val < 0)` |
+
+## Day 05 — Image tag audit
+
+| Python | What it does | JS equivalent |
+|---|---|---|
+| `s.strip()` / `lstrip()` / `rstrip()` | Trim whitespace from both ends / left / right. Returns a new string | `s.trim()` / `trimStart()` / `trimEnd()` |
+| `s.split("/")` | Cut a string into a list at every `/`. `"".split("/")` gives `['']`, not `[]` | `s.split("/")` |
+| `s.rsplit(":", 1)` | Cut **once**, starting from the right: always at most 2 pieces | `[s.slice(0, s.lastIndexOf(":")), s.slice(s.lastIndexOf(":") + 1)]` |
+| `name, tag = s.rsplit(":", 1)` | Unpack the 2 pieces into 2 names. Raises `ValueError` if there's no `:`, so check `":" in s` first | `const [name, tag] = ...` |
+| `":" in s` / `x not in xs` | Substring / membership test | `s.includes(":")` / `!xs.includes(x)` |
+| `a and (b or c or d)` | Each test needs its own `in`: `"." in s or ":" in s`, **not** `"." or ":" in s` | `a && (b \|\| c \|\| d)` |
+| `"/".join(parts)` | Glue a list into a string. Called **on the separator** | `parts.join("/")` |
+| `parts[:-1] + [name]` | Everything except the last item, with a new last item added | `[...parts.slice(0, -1), name]` |
+| `raise ValueError("msg")` | Throw an error (creating it isn't enough; you need `raise`) | `throw new Error("msg")` |
+| `try: ... except ValueError: ...` | Catch one kind of error. Keep only the line that can fail inside `try` | `try {...} catch (e) {...}` |
+| `results.append(x)` | Add to the end of a list | `results.push(x)` |
+| `range(1, n)` vs `enumerate(xs, start=1)` | `range` gives **only numbers** and stops before `n`. `enumerate` gives **(number, item) pairs** | `for (let i = 1; i < n; i++)` vs `xs.forEach((x, i) => ...)` |
