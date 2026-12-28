@@ -1,0 +1,14 @@
+# Nightly retrain pipeline for the fraud model
+name: fraud-retrain
+schedule: "0 3 * * *"
+registry: ${REGISTRY_URL}
+stages:
+  - name: extract
+    image: python:3.12-slim
+    args: ["--since", "${SINCE:-7d}"]
+  - name: train
+    image: ${TRAIN_IMAGE}
+    gpu: true
+    retries: 2
+  - name: evaluate
+    image: python:3.12-slim
