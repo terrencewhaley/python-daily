@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="6" failures="2" errors="1" skipped="2" time="58.7">
+    <testcase classname="tests.test_features" name="test_schema_columns" time="0.7"/>
+    <testcase classname="tests.test_features" name="test_null_rate" time="1.0">
+      <failure message="AssertionError: null rate 0.07 &gt; 0.05">assert 0.07 &lt;= 0.05</failure>
+    </testcase>
+    <testcase classname="tests.test_drift" name="test_psi_threshold" time="3.9">
+      <failure message="AssertionError: psi 0.26 &gt; 0.25">assert 0.26 &lt;= 0.25</failure>
+    </testcase>
+    <testcase classname="tests.test_serving" name="test_predict_latency" time="30.0">
+      <error message="TimeoutError: model server did not start">timed out waiting for :8080</error>
+    </testcase>
+    <testcase classname="tests.test_serving" name="test_gpu_warmup" time="0.0">
+      <skipped message="no GPU on runner"/>
+    </testcase>
+    <testcase classname="tests.test_registry" name="test_push_model" time="0.0">
+      <skipped message="REGISTRY_TOKEN not set"/>
+    </testcase>
+  </testsuite>
+</testsuites>
